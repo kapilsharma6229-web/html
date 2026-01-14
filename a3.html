@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Media Showcase</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Progressive Web App Manifest -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="MediaHub">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjQiIGZpbGw9IiM2NjdlZWEiLz4KPHA+dGggZD0iTTk2IDQ4QzY5LjQ5IDQ4IDQ4IDY5LjQ5IDQ4IDk2QzQ4IDEyMi41MSA2OS40OSAxNDQgOTYgMTQ0QzEyMi41MSAxNDQgMTQ0IDEyMi41MSAxNDQgOTZDMTQ0IDY5LjQ5IDEyMi41MSA0OCA5NiA0OFpNOTYgMTMwLjc1Qzc2LjY3IDEzMC43NSA2MS4yNSAxMTUuMzMgNjEuMjUgOTZDNjEuMjUgNzYuNjcgNzYuNjcgNjEuMjUgOTYgNjEuMjVDMTE1LjMzIDYxLjI1IDEzMC43NSA3Ni42NyAxMzAuNzUgOTZDMTMwLjc1IDExNS4zMyAxMTUuMzMgMTMwLjc1IDk2IDEzMC43NVpNOTIgNzJWNzZIODhWNzJIODJaTTk2IDEwOEw4NCA5NlY4OEw5NiA5Nkg5NlYxMDhaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4K">
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="style.css" as="style">
+    <link rel="preload" href="script.js" as="script">
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+</head>
+<body>
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-play-circle" aria-hidden="true"></i>
+                <span>MediaHub</span>
+            </div>
+            <ul class="nav-menu" role="menubar">
+                <li class="nav-item" role="none">
+                    <a href="#home" class="nav-link" role="menuitem" aria-current="page">Home</a>
+                </li>
+                <li class="nav-item" role="none">
+                    <a href="#media" class="nav-link" role="menuitem">Media</a>
+                </li>
+                <li class="nav-item" role="none">
+                    <a href="#about" class="nav-link" role="menuitem">About</a>
+                </li>
+                <li class="nav-item" role="none">
+                    <a href="#contact" class="nav-link" role="menuitem">Contact</a>
+                </li>
+            </ul>
+            <button class="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+                <span class="bar" aria-hidden="true"></span>
+            </button>
+        </div>
+    </nav>
+
+    <header class="hero-section" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">Advanced Media Showcase</h1>
+            <p class="hero-subtitle">Experience multimedia content like never before</p>
+            <button class="cta-button" onclick="scrollToMedia()">
+                <i class="fas fa-play"></i>
+                Explore Media
+            </button>
+        </div>
+        <div class="hero-background">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="media-section" id="media">
+            <div class="container">
+                <h2 class="section-title">Multimedia Content</h2>
+                <div class="media-grid">
+                    <div class="media-card" role="region" aria-label="Audio Player">
+                        <div class="card-header">
+                            <h3><i class="fas fa-music" aria-hidden="true"></i> Audio Player</h3>
+                            <div class="card-controls" role="group" aria-label="Audio controls">
+                                <button class="control-btn" id="playPauseBtn" onclick="toggleAudio()" aria-label="Play/Pause audio" aria-pressed="false">
+                                    <i class="fas fa-play" aria-hidden="true"></i>
+                                </button>
+                                <button class="control-btn" onclick="toggleMute()" aria-label="Mute/Unmute audio" aria-pressed="false">
+                                    <i class="fas fa-volume-up" id="volumeIcon" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="audio-container">
+                            <audio id="audioPlayer" preload="metadata" aria-label="Audio content">
+                                <source src="cascade-breathe-future-garage-412839.mp3" type="audio/mpeg">
+                                <source src="cascade-breathe-future-garage-412839.ogg" type="audio/ogg">
+                                Your browser does not support the audio element.
+                            </audio>
+                            <div class="audio-progress" role="progressbar" aria-label="Audio progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="progressFill"></div>
+                                </div>
+                                <div class="time-display" aria-live="polite">
+                                    <span id="currentTime">0:00</span>
+                                    <span id="duration">0:00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="media-card" role="region" aria-label="Video Player">
+                        <div class="card-header">
+                            <h3><i class="fab fa-youtube" aria-hidden="true"></i> Video Player</h3>
+                            <div class="card-controls" role="group" aria-label="Video controls">
+                                <button class="control-btn" onclick="toggleFullscreen()" aria-label="Toggle fullscreen" aria-pressed="false">
+                                    <i class="fas fa-expand" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="video-container">
+                            <div class="video-wrapper">
+                                <iframe id="videoPlayer" 
+                                        width="100%" 
+                                        height="315" 
+                                        src="https://www.youtube.com/embed/-eSsUjHP_88" 
+                                        frameborder="0" 
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                        allowfullscreen
+                                        title="YouTube video player"
+                                        aria-label="Embedded YouTube video">
+                                </iframe>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="media-card" role="region" aria-label="Image Gallery">
+                        <div class="card-header">
+                            <h3><i class="fas fa-image" aria-hidden="true"></i> Image Gallery</h3>
+                        </div>
+                        <div class="gallery-container">
+                            <div class="gallery-grid" role="list">
+                                <div class="gallery-item" role="listitem" onclick="openLightbox(0)" tabindex="0" aria-label="View Virat Kohli image in full screen">
+                                    <img src="virat kholi.webp" alt="Virat Kohli - Professional cricket player portrait" loading="lazy">
+                                    <div class="gallery-overlay">
+                                        <i class="fas fa-search-plus" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+                                <div class="gallery-item" role="listitem" onclick="openLightbox(1)" tabindex="0" aria-label="View abstract image 1 in full screen">
+                                    <img src="https://picsum.photos/300/200?random=2" alt="Abstract artistic composition with vibrant colors" loading="lazy">
+                                    <div class="gallery-overlay">
+                                        <i class="fas fa-search-plus" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+                                <div class="gallery-item" role="listitem" onclick="openLightbox(2)" tabindex="0" aria-label="View abstract image 2 in full screen">
+                                    <img src="https://picsum.photos/300/200?random=3" alt="Modern architectural photography with geometric patterns" loading="lazy">
+                                    <div class="gallery-overlay">
+                                        <i class="fas fa-search-plus" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+                                <div class="gallery-item" role="listitem" onclick="openLightbox(3)" tabindex="0" aria-label="View abstract image 3 in full screen">
+                                    <img src="https://picsum.photos/300/200?random=4" alt="Nature landscape with dramatic lighting and composition" loading="lazy">
+                                    <div class="gallery-overlay">
+                                        <i class="fas fa-search-plus" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features-section" aria-labelledby="features-heading">
+            <div class="container">
+                <h2 class="section-title" id="features-heading">Advanced Features</h2>
+                <div class="features-grid" role="list">
+                    <div class="feature-card" role="listitem">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt" aria-hidden="true"></i>
+                        </div>
+                        <h3>Responsive Design</h3>
+                        <p>Optimized for all devices and screen sizes</p>
+                    </div>
+                    <div class="feature-card" role="listitem">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt" aria-hidden="true"></i>
+                        </div>
+                        <h3>Fast Loading</h3>
+                        <p>Optimized performance with lazy loading</p>
+                    </div>
+                    <div class="feature-card" role="listitem">
+                        <div class="feature-icon">
+                            <i class="fas fa-universal-access" aria-hidden="true"></i>
+                        </div>
+                        <h3>Accessibility</h3>
+                        <p>WCAG compliant with keyboard navigation</p>
+                    </div>
+                    <div class="feature-card" role="listitem">
+                        <div class="feature-icon">
+                            <i class="fas fa-palette" aria-hidden="true"></i>
+                        </div>
+                        <h3>Modern UI</h3>
+                        <p>Clean, modern design with smooth animations</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MediaHub</h3>
+                    <p>Your advanced multimedia experience platform</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <nav aria-label="Footer navigation">
+                        <ul role="list">
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#media">Media</a></li>
+                            <li><a href="#about">About</a></li>
+                        </ul>
+                    </nav>
+                </div>
+                <div class="footer-section">
+                    <h4>Follow Us</h4>
+                    <div class="social-links" role="group" aria-label="Social media links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook" aria-hidden="true"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 MediaHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true">
+        <div class="lightbox-content">
+            <button class="close" onclick="closeLightbox()" aria-label="Close lightbox" type="button">
+                <span aria-hidden="true">&times;</span>
+            </button>
+            <img id="lightboxImg" src="" alt="Full size image view">
+            <div class="lightbox-nav" role="navigation" aria-label="Image navigation">
+                <button class="nav-btn" onclick="previousImage()" aria-label="Previous image" type="button">&#10094;</button>
+                <button class="nav-btn" onclick="nextImage()" aria-label="Next image" type="button">&#10095;</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top" onclick="scrollToTop()" aria-label="Back to top" type="button">
+        <i class="fas fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <script src="script.js"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        // Register service worker if supported
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(function(registration) {
+                        console.log('ServiceWorker registration successful');
+                        
+                        // Check for updates periodically
+                        setInterval(() => {
+                            registration.update();
+                        }, 60 * 60 * 1000); // Check every hour
+                        
+                        // Handle updates
+                        registration.addEventListener('updatefound', () => {
+                            const newWorker = registration.installing;
+                            newWorker.addEventListener('statechange', () => {
+                                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                    // New content available, show update notification
+                                    if (confirm('New version available! Reload to update?')) {
+                                        window.location.reload();
+                                    }
+                                }
+                            });
+                        });
+                    })
+                    .catch(function(error) {
+                        console.log('ServiceWorker registration failed:', error);
+                    });
+            });
+        }
+        
+        // Handle app install prompt
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            // Show install button after 5 seconds
+            setTimeout(() => {
+                if (deferredPrompt) {
+                    const installButton = document.createElement('button');
+                    installButton.innerHTML = '<i class="fas fa-download"></i> Install App';
+                    installButton.className = 'install-button';
+                    installButton.style.cssText = `
+                        position: fixed;
+                        bottom: 20px;
+                        right: 20px;
+                        background: #667eea;
+                        color: white;
+                        border: none;
+                        padding: 12px 20px;
+                        border-radius: 25px;
+                        cursor: pointer;
+                        z-index: 1000;
+                        box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+                        transition: all 0.3s ease;
+                        font-weight: 500;
+                    `;
+                    
+                    installButton.addEventListener('click', async () => {
+                        deferredPrompt.prompt();
+                        const { outcome } = await deferredPrompt.userChoice;
+                        console.log(`User response to install prompt: ${outcome}`);
+                        deferredPrompt = null;
+                        installButton.remove();
+                    });
+                    
+                    document.body.appendChild(installButton);
+                    
+                    // Auto-hide after 10 seconds
+                    setTimeout(() => {
+                        if (installButton.parentNode) {
+                            installButton.remove();
+                        }
+                    }, 10000);
+                }
+            }, 5000);
+        });
+        
+        // Handle app installed
+        window.addEventListener('appinstalled', () => {
+            console.log('PWA was installed');
+            deferredPrompt = null;
+        });
+        
+        // Network status handling
+        window.addEventListener('online', () => {
+            console.log('Network: Online');
+            // Show online notification
+            if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification('Network Status', {
+                    body: 'You are back online!',
+                    icon: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCA3MiA3MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjcyIiBoZWlnaHQ9IjcyIiByeD0iMTIiIGZpbGw9IiM0NGE3NDYiLz4KPHA+dGggZD0iTTM2IDEyQzI2LjYgMTIgMTkgMTkuNiAxOSAyOUMxOSAzOC40IDI2LjYgNDYgMzYgNDZDNDUuNCA0NiA1MyAzOC40IDUzIDI5QzUzIDE5LjYgNDUuNCAxMiAzNiAxMlpNMzYgNDJDMjguNyA0MiAyMyAzNi4zIDIzIDI5QzIzIDIxLjcgMjguNyAxNiAzNiAxNkM0My4zIDE2IDQ5IDIxLjcgNDkgMjlDNDkgMzYuMyA0My4zIDQyIDM2IDQyWk0zMiAyNEwzOCAzMEw0NCAyNEM0NCAyNCA0NCAyNCA0NCAyNEM0NCAyNCA0NCAyNCA0NCAyNFoiIGZpbGw9IndoaXRlIi8+Cjwvc3ZnPgo='
+                });
+            }
+        });
+        
+        window.addEventListener('offline', () => {
+            console.log('Network: Offline');
+            // Show offline notification
+            if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification('Network Status', {
+                    body: 'You are offline. Some features may be limited.',
+                    icon: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCA3MiA3MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjcyIiBoZWlnaHQ9IjcyIiByeD0iMTIiIGZpbGw9IiNkYzI2MjYiLz4KPHA+dGggZD0iTTM2IDEyQzI2LjYgMTIgMTkgMTkuNiAxOSAyOUMxOSAzOC40IDI2LjYgNDYgMzYgNDZDNDUuNCA0NiA1MyAzOC40IDUzIDI5QzUzIDE5LjYgNDUuNCAxMiAzNiAxMlpNMzYgNDJDMjguNyA0MiAyMyAzNi4zIDIzIDI5QzIzIDIxLjcgMjguNyAxNiAzNiAxNkM0My4zIDE2IDQ5IDIxLjcgNDkgMjlDNDkgMzYuMyA0My4zIDQyIDM2IDQyWk0zMiAyNEwzOCAzMEw0NCAyNEM0NCAyNCA0NCAyNCA0NCAyNEM0NCAyNCA0NCAyNCA0NCAyNFoiIGZpbGw9IndoaXRlIi8+Cjwvc3ZnPgo='
+                });
+            }
+        });
+        
+        // Request notification permission
+        if ('Notification' in window && Notification.permission === 'default') {
+            Notification.requestPermission().then(permission => {
+                console.log('Notification permission:', permission);
+            });
+        }
+    </script>
+</body>
+</html>

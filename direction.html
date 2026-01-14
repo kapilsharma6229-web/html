@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div 
+        {
+            height: 300px;
+            width: 300px;
+            border: 2px solid black;
+            background-color: aqua;
+            animation-name: myanimation;
+            animation-duration: 10s;
+            animation-iteration-count: 5; 
+            box-shadow: 0px 0px 4px 4px pink;
+            text-shadow: 0px 0px 4px 4px rgb(81, 15, 26);
+            text-align: center;
+            justify-content: center;
+            justify-items: center;
+            align-content: center;
+            position: relative;
+            animation-direction:alternate-reverse;
+            animation-iteration-count: 5;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: larger;
+            
+
+            
+            
+        }
+        @keyframes myanimation{
+            0%{background: linear-gradient(rgb(225, 19, 132), rgb(172, 88, 165),rgb(199, 163, 189)); left:0px; top:0px}
+             25%{background: linear-gradient(rgb(56, 6, 71), rgb(168, 116, 195),rgb(93, 86, 96)); left:200px;top:0px} 
+             50%{background: linear-gradient(cornflowerblue, pink,rgb(226, 15, 212)); left:200px;top:200px} 
+             75%{background: linear-gradient(rgb(205, 142, 17), rgb(157, 178, 72),rgb(113, 114, 76)); left:0px; top:200px}
+            100%{background: linear-gradient(rgb(17, 215, 186), rgb(60, 149, 139),rgb(63, 92, 96)); left:0px; top:0px}
+            
+
+        }
+       
+    </style>
+</head>
+    
+<body>
+    <div>HELLO ANIMATION</div>
+</body>
+</html>

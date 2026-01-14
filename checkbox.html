@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- filepath: c:\Users\KAJAL JANGID\OneDrive\Desktop\html\checkbox.html -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicles — Advanced Checkboxes</title>
+    <style>
+        :root{
+            --bg:#0f1724;
+            --card:#0b1220;
+            --muted:#98a0b3;
+            --accent:#3b82f6;
+            --accent-2:#7c3aed;
+            --accent-3:#06b6d4;
+            --good:#10b981;
+            --danger:#ef4444;
+            --glass: rgba(255,255,255,0.03);
+            --radius:12px;
+        }
+        *{box-sizing:border-box}
+        body{
+            margin:0;
+            min-height:100vh;
+            font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+            background:linear-gradient(180deg,#071028 0%, #071827 50%, #071028 100%);
+            color:#e6eef8;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:24px;
+        }
+
+        .container{
+            width:100%;
+            max-width:880px;
+            background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border:1px solid rgba(255,255,255,0.04);
+            padding:20px;
+            border-radius:var(--radius);
+            box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+            backdrop-filter: blur(6px);
+        }
+
+        header{ display:flex; gap:12px; align-items:center; margin-bottom:12px;}
+        header h1{font-size:1.1rem; margin:0}
+        header p{margin:0; color:var(--muted); font-size:0.9rem}
+
+        form{display:grid; gap:16px;}
+        fieldset{
+            border:1px solid rgba(255,255,255,0.03);
+            padding:14px;
+            border-radius:10px;
+            background: linear-gradient(180deg, rgba(0,0,0,0.02), transparent);
+        }
+        legend{font-weight:600; color: #dbeafe; padding:0 6px;}
+
+        .choices{
+            display:grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap:10px;
+            margin-top:8px;
+        }
+
+        /* custom checkbox */
+        .option{
+            display:flex;
+            align-items:center;
+            gap:10px;
+            background:var(--glass);
+            padding:10px;
+            border-radius:10px;
+            transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+            cursor:pointer;
+            user-select:none;
+            border:1px solid transparent;
+        }
+        .option:hover{ transform: translateY(-4px); box-shadow: 0 8px 24px rgba(3,7,18,0.6); }
+        .option input[type="checkbox"]{ display:none; }
+        .checkbox-ui{
+            width:22px;
+            height:22px;
+            min-width:22px;
+            border-radius:6px;
+            background:transparent;
+            border:2px solid rgba(255,255,255,0.12);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            transition: all .15s ease;
+            color:transparent;
+            font-size:14px;
+        }
+        .option .label-text{ font-weight:600; color:#e6f0ff; font-size:0.95rem; }
+        .option .desc{ display:block; font-size:0.82rem; color:var(--muted); margin-top:2px; }
+
+        .option input[type="checkbox"]:checked + .checkbox-ui{
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            border-color: transparent;
+            color:white;
+            box-shadow: 0 6px 18px rgba(60,110,255,0.18), inset 0 -6px 14px rgba(0,0,0,0.18);
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .option.checked{
+            border:1px solid rgba(255,255,255,0.04);
+        }
+        .meta{
+            display:flex;
+            gap:10px;
+            flex-wrap:wrap;
+            align-items:center;
+            justify-content:space-between;
+        }
+
+        .controls{
+            display:flex;
+            gap:10px;
+            align-items:center;
+            margin-top:6px;
+        }
+
+        button, .btn{
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            color:white;
+            border:0;
+            padding:10px 14px;
+            border-radius:10px;
+            cursor:pointer;
+            font-weight:600;
+            box-shadow: 0 6px 22px rgba(59,130,246,0.12);
+            transition: transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+        }
+        button.secondary{
+            background:transparent;
+            border:1px solid rgba(255,255,255,0.06);
+            color:var(--muted);
+            font-weight:600;
+        }
+        button:active{ transform: translateY(1px) scale(.998); }
+        .info{
+            color:var(--muted);
+            font-size:0.95rem;
+        }
+
+        .selected-list{
+            margin-top:8px;
+            padding:8px;
+            border-radius:8px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+            border:1px dashed rgba(255,255,255,0.03);
+            min-height:36px;
+            display:flex;
+            align-items:center;
+            gap:10px;
+            flex-wrap:wrap;
+            transition: all .18s ease;
+        }
+
+        .pill{
+            padding:6px 10px;
+            border-radius:999px;
+            background:rgba(255,255,255,0.04);
+            color:#e6f0ff;
+            font-weight:600;
+            display:inline-flex;
+            gap:8px;
+            align-items:center;
+            font-size:0.88rem;
+        }
+        .pill .x{ margin-left:6px; cursor:pointer; opacity:0.8; }
+
+        textarea{
+            width:100%;
+            min-height:100px;
+            padding:12px;
+            border-radius:8px;
+            border:1px solid rgba(255,255,255,0.04);
+            background:rgba(0,0,0,0.09);
+            color: #e9f0ff;
+            resize:vertical;
+        }
+
+        .counter{
+            color:var(--muted);
+            font-size:0.9rem;
+        }
+
+        .msg{
+            padding:10px;
+            border-radius:8px;
+            background: linear-gradient(90deg, rgba(16,185,129,0.08), rgba(99,179,255,0.03));
+            color:var(--muted);
+            font-weight:600;
+        }
+
+        @media (max-width:520px){
+            header{flex-direction:column; align-items:flex-start}
+            .choices{ grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" role="main">
+        <header>
+            <div>
+                <h1>Choose your vehicles</h1>
+                <p class="info">Select all that apply. Use keyboard or mouse — selections persist locally.</p>
+            </div>
+            <div style="margin-left:auto; text-align:right;">
+                <div class="info" id="selectedCountLabel" aria-live="polite">0 selected</div>
+                <div style="font-size:0.85rem; color:var(--muted)">Total options: 4</div>
+            </div>
+        </header>
+
+        <form id="vehiclesForm" novalidate>
+            <fieldset>
+                <legend>Available vehicles</legend>
+                <div class="meta">
+                    <div class="controls">
+                        <label style="display:inline-flex; gap:8px; align-items:center; cursor:pointer;">
+                            <input id="selectAll" type="checkbox" style="width:16px; height:16px;">
+                            <span class="info">Select all</span>
+                        </label>
+                        <button type="button" class="secondary" id="invertBtn" title="Invert selection">Invert</button>
+                    </div>
+                    <div class="info">Tip: press space to toggle a focused option</div>
+                </div>
+
+                <div class="choices" id="choices">
+                    <!-- option template -->
+                    <label class="option" tabindex="0" data-id="bike">
+                        <input class="vehicle-checkbox" id="v-bike" name="vehicle" value="Bike" type="checkbox" />
+                        <span class="checkbox-ui" aria-hidden="true">✔</span>
+                        <span>
+                            <span class="label-text">Bike</span>
+                            <span class="desc">Two-wheeler — good for short trips</span>
+                        </span>
+                    </label>
+
+                    <label class="option" tabindex="0" data-id="car">
+                        <input class="vehicle-checkbox" id="v-car" name="vehicle" value="Car" type="checkbox" />
+                        <span class="checkbox-ui" aria-hidden="true">✔</span>
+                        <span>
+                            <span class="label-text">Car</span>
+                            <span class="desc">Comfortable medium-distance travel</span>
+                        </span>
+                    </label>
+
+                    <label class="option" tabindex="0" data-id="train">
+                        <input class="vehicle-checkbox" id="v-train" name="vehicle" value="Train" type="checkbox" />
+                        <span class="checkbox-ui" aria-hidden="true">✔</span>
+                        <span>
+                            <span class="label-text">Train</span>
+                            <span class="desc">Long-distance / public transport</span>
+                        </span>
+                    </label>
+
+                    <label class="option" tabindex="0" data-id="cycle">
+                        <input class="vehicle-checkbox" id="v-cycle" name="vehicle" value="Cycle" type="checkbox" />
+                        <span class="checkbox-ui" aria-hidden="true">✔</span>
+                        <span>
+                            <span class="label-text">Cycle</span>
+                            <span class="desc">Eco-friendly and healthy</span>
+                        </span>
+                    </label>
+                </div>
+
+                <div class="selected-list" id="selectedList" aria-live="polite">No vehicles selected</div>
+
+                <div style="display:flex; gap:10px; margin-top:12px;">
+                    <button type="submit">Submit</button>
+                    <button type="reset" class="secondary">Reset</button>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Describe yourself</legend>
+                <p class="info" style="margin:0 0 8px 0">Tell us more (optional)</p>
+                <textarea id="desc" maxlength="300" placeholder="Add extra details..."></textarea>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+                    <div class="counter" id="charCount">0 / 300</div>
+                    <div id="saveMsg" class="msg" style="display:none">Saved locally</div>
+                </div>
+            </fieldset>
+        </form>
+
+        <div style="margin-top:10px; color:var(--muted); font-size:0.9rem;">
+            <strong>Accessibility:</strong> options are keyboard-focusable. Live regions announce counts.
+        </div>
+    </div>
+
+    <script>
+        // Enhance interactivity: selection, list, select-all, invert, persistence, validation, effects
+        (function(){
+            const form = document.getElementById('vehiclesForm');
+            const checkboxes = Array.from(document.querySelectorAll('.vehicle-checkbox'));
+            const selectAll = document.getElementById('selectAll');
+            const invertBtn = document.getElementById('invertBtn');
+            const selectedList = document.getElementById('selectedList');
+            const selectedCountLabel = document.getElementById('selectedCountLabel');
+            const choices = document.getElementById('choices');
+            const desc = document.getElementById('desc');
+            const charCount = document.getElementById('charCount');
+            const saveMsg = document.getElementById('saveMsg');
+
+            const STORAGE_KEY = 'vehicles_form_v1';
+
+            function updateUI(){
+                const checked = checkboxes.filter(cb => cb.checked);
+                selectedCountLabel.textContent = checked.length + ' selected';
+                if(checked.length === 0){
+                    selectedList.textContent = 'No vehicles selected';
+                    selectedList.classList.remove('has-pills');
+                } else {
+                    selectedList.innerHTML = '';
+                    checked.forEach(cb=>{
+                        const pill = document.createElement('span');
+                        pill.className = 'pill';
+                        pill.textContent = cb.value;
+                        const x = document.createElement('span');
+                        x.className = 'x';
+                        x.textContent = '✕';
+                        x.setAttribute('role','button');
+                        x.title = 'Remove ' + cb.value;
+                        x.tabIndex = 0;
+                        x.addEventListener('click', ()=> { cb.checked = false; cb.dispatchEvent(new Event('change')); });
+                        x.addEventListener('keydown', (e)=>{ if(e.key==='Enter' || e.key===' ') { e.preventDefault(); x.click(); } });
+                        pill.appendChild(x);
+                        selectedList.appendChild(pill);
+                    });
+                }
+                // update selectAll checked / indeterminate
+                if(checked.length === 0){ selectAll.checked = false; selectAll.indeterminate = false; }
+                else if(checked.length === checkboxes.length){ selectAll.checked = true; selectAll.indeterminate = false; }
+                else { selectAll.checked = false; selectAll.indeterminate = true; }
+
+                // add 'checked' classes to labels for effect
+                checkboxes.forEach(cb=>{
+                    const label = cb.closest('.option');
+                    if(cb.checked) label.classList.add('checked'); else label.classList.remove('checked');
+                });
+
+                persistState();
+            }
+
+            function persistState(){
+                const data = {
+                    selected: checkboxes.filter(cb=>cb.checked).map(cb=>cb.id),
+                    desc: desc.value
+                };
+                try{
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+                    showSaved();
+                }catch(e){}
+            }
+
+            function restoreState(){
+                try{
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if(!raw) return;
+                    const data = JSON.parse(raw);
+                    if(data.selected && Array.isArray(data.selected))
+                        checkboxes.forEach(cb=> cb.checked = data.selected.includes(cb.id));
+                    if(typeof data.desc === 'string') desc.value = data.desc;
+                }catch(e){}
+            }
+
+            function showSaved(){
+                saveMsg.style.display = 'inline-block';
+                clearTimeout(showSaved._t);
+                showSaved._t = setTimeout(()=> saveMsg.style.display = 'none', 1200);
+            }
+
+            // Event wiring
+            checkboxes.forEach(cb=>{
+                cb.addEventListener('change', updateUI);
+                // clicking label (container) should toggle checkbox — handle keyboard focus on label
+                const label = cb.closest('.option');
+                label.addEventListener('click', (e)=>{
+                    if(e.target.tagName.toLowerCase() === 'input') return;
+                    cb.checked = !cb.checked;
+                    cb.dispatchEvent(new Event('change'));
+                });
+                label.addEventListener('keydown', (e)=>{
+                    if(e.key === ' ' || e.key === 'Enter') {
+                        e.preventDefault();
+                        cb.checked = !cb.checked;
+                        cb.dispatchEvent(new Event('change'));
+                    }
+                });
+            });
+
+            selectAll.addEventListener('change', ()=>{
+                const on = selectAll.checked;
+                checkboxes.forEach(cb => { cb.checked = on; });
+                updateUI();
+            });
+
+            invertBtn.addEventListener('click', ()=>{
+                checkboxes.forEach(cb=> cb.checked = !cb.checked);
+                updateUI();
+            });
+
+            // Form submit validation — require at least one checkbox
+            form.addEventListener('submit', (e)=>{
+                const any = checkboxes.some(cb => cb.checked);
+                if(!any){
+                    e.preventDefault();
+                    // simple inline validation feedback
+                    selectedList.style.borderColor = 'rgba(239,68,68,0.6)';
+                    selectedList.textContent = 'Please select at least one vehicle.';
+                    setTimeout(()=> {
+                        selectedList.style.borderColor = 'rgba(255,255,255,0.03)';
+                        updateUI();
+                    }, 1600);
+                    selectedList.focus && selectedList.focus();
+                    return;
+                }
+                // show a confirmation (demo)
+                e.preventDefault();
+                alert('Form submitted with: ' + checkboxes.filter(cb=>cb.checked).map(cb=>cb.value).join(', '));
+            });
+
+            // reset handler
+            form.addEventListener('reset', ()=>{
+                setTimeout(()=>{ // native reset runs first
+                    checkboxes.forEach(cb=>cb.checked = false);
+                    desc.value = '';
+                    updateUI();
+                }, 0);
+            });
+
+            // textarea counter & save
+            desc.addEventListener('input', ()=>{
+                charCount.textContent = desc.value.length + ' / ' + desc.maxLength;
+                persistState();
+            });
+
+            // initialize
+            restoreState();
+            charCount.textContent = desc.value.length + ' / ' + desc.maxLength;
+            updateUI();
+
+            // small accessibility: focus outline on label when checkbox focused
+            checkboxes.forEach(cb=>{
+                cb.addEventListener('focus', ()=> cb.closest('.option').classList.add('focused'));
+                cb.addEventListener('blur', ()=> cb.closest('.option').classList.remove('focused'));
+            });
+
+            // allow pill removal from list by clicking 'x' (delegated)
+            selectedList.addEventListener('click',(e)=>{
+                if(e.target.classList.contains('x')){
+                    const name = e.target.parentElement.firstChild.nodeValue.trim();
+                    const cb = checkboxes.find(c=> c.value === name);
+                    if(cb){ cb.checked = false; cb.dispatchEvent(new Event('change')); }
+                }
+            });
+
+        })();
+    </script>
+</body>
+</html>

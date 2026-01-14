@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div 
+        {
+            height: 300px;
+            width: 300px;
+            border: 2px solid black;
+            position: relative;
+           background-color: darkcyan;
+            animation-name: myanimation;
+            animation-duration: 3s;
+            animation-fill-mode: backwards;      
+        }
+        @keyframes myanimation{
+            from{top:0px; }
+            to{top: 200px;background: linear-gradient(rgb(14, 168, 219),rgb(115, 173, 227),rgb(88, 103, 116));}
+         }  
+    </style>
+</head>
+<body>
+    <div>HELLO ANIMATION</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .video-container {
+            display: none;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <form>
+        <label for="videoType">Choose a video type:</label>
+        <select id="videoType" name="videoType">
+            <option value="shorts">Shorts</option>
+            <option value="cricket">Cricket</option>
+            <option value="horror">Horror</option>
+        </select>
+    </form>
+
+    <div id="shorts-video" class="video-container">
+        <label>Shorts</label>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/NZ1NbEi9bew" frameborder="0" allowfullscreen></iframe>
+    </div>
+
+    <div id="cricket-video" class="video-container">
+       <label>Cricket</label>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/JEgmV3-XiOE" frameborder="0" allowfullscreen></iframe>
+    </div>
+
+    <div id="horror-video" class="video-container">
+        <label>Horror</label>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/IachPFA5hok" frameborder="0" allowfullscreen></iframe>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const videoTypeSelect = document.getElementById('videoType');
+            const videoContainers = document.querySelectorAll('.video-container');
+
+            function showVideo(videoType) {
+                // Hide all video containers
+                videoContainers.forEach(container => {
+                    container.style.display = 'none';
+                });
+
+                // Show the selected one
+                const selectedContainer = document.getElementById(videoType + '-video');
+                if (selectedContainer) {
+                    selectedContainer.style.display = 'block';
+                }
+            }
+
+            // Add event listener for when the selection changes
+            videoTypeSelect.addEventListener('change', function() {
+                showVideo(this.value);
+            });
+
+            // Show the default video on page load
+            showVideo(videoTypeSelect.value);
+        });
+    </script>
+</body>
+</html>
